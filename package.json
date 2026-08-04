@@ -1,0 +1,22 @@
+{
+  "name": "distributed-ts-poc",
+  "private": true,
+  "packageManager": "pnpm@9.11.0",
+  "scripts": {
+    "build": "pnpm --filter @poc/contracts --filter @poc/meta --filter @poc/worker build",
+    "typecheck": "pnpm -r typecheck",
+    "generate": "pnpm build && dts generate",
+    "setup": "pnpm install && pnpm build && dts up",
+    "up": "pnpm build && dts up",
+    "down": "dts down",
+    "logs": "dts logs",
+    "demo": "curl -sS 'http://localhost:3100/trpc/demo'"
+  },
+  "devDependencies": {
+    "@poc/graph": "workspace:*",
+    "@poc/meta": "workspace:*",
+    "@poc/worker": "workspace:*",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}
